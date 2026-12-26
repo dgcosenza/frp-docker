@@ -6,6 +6,15 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 ## [0.72.1] - 2026-12-26
 
+### Automated Daily Build
+- Verified components: frp (frps + frpc) `0.72.1`, Go Toolchain `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/frp@sha256:2c8126edd5b9e88bbaeb35cf32973a692f06877bc2cdc6ada6c5180567de85f1` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+## [0.72.1] - 2026-12-26
+
 ### Initial Hardened Multi-Arch Release
 - Added hardened, rootless multi-arch (`linux/amd64`, `linux/arm64`) `frp` (`0.72.1`) container image on Debian 13 (`trixie-slim`) shipping both `frps` server and `frpc` client compiled from official Go source (`CGO_ENABLED=0`) with embedded web dashboards.
 - Configured minimal runtime (`ca-certificates` + `tzdata` only) flattened via `FROM scratch` for zero Dive layer waste and native rootless execution (`USER 10001:10001`).
