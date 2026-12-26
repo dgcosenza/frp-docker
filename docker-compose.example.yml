@@ -1,0 +1,40 @@
+services:
+  frps:
+    image: dgcosenza/frp:latest
+    container_name: frps
+    profiles: ["server"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    volumes:
+      - ./frps.toml:/etc/frp/frps.toml:ro
+    ports:
+      - "7000:7000/tcp"
+      - "127.0.0.1:7500:7500/tcp"
+    environment:
+      TZ: UTC
+    command: ["-c", "/etc/frp/frps.toml"]
+
+  frpc:
+    image: dgcosenza/frp:latest
+    container_name: frpc
+    profiles: ["client"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:noexec,nosuid,size=32m
+    volumes:
+      - ./frpc.toml:/etc/frp/frpc.toml:ro
+    environment:
+      TZ: UTC
+    entrypoint: ["frpc"]
+    command: ["-c", "/etc/frp/frpc.toml"]
