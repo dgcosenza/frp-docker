@@ -4,6 +4,15 @@ All notable changes to `dgcosenza/frp` are documented in this file.
 
 Maintained by **Daniel G. Cosenza from FNX Labs**.
 
+## [0.72.1] - 2026-12-28
+
+### Automated Daily Build
+- Verified components: frp (frps + frpc) `0.72.1`, Go Toolchain `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: refreshed base OS, dependencies, and supply-chain attestations.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (16 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/frp@sha256:0d619f6234aba6a6e7918796f5d615de49b5a60e41bfef999a6cbc6305cc1481` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
 ## [0.72.1] - 2026-12-27
 
 ### Automated Daily Build
