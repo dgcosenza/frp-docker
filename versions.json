@@ -3,30 +3,30 @@
   "upstream_name": "fatedier/frp",
   "upstream_license": "Apache-2.0",
   "packaging_license": "MIT",
-  "upstream_version": "0.72.1",
-  "changelog_version": "0.72.1",
+  "upstream_version": "0.73.0",
+  "changelog_version": "0.73.0",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "47.0",
-    "arm64": "46.0"
+    "amd64": "47.2",
+    "arm64": "46.2"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "frp (frps + frpc)": "0.72.1",
+    "frp (frps + frpc)": "0.73.0",
     "Go Toolchain": "1.27.5",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979",
   "debian_version": "13.8",
-  "build_date": "2026-12-29",
-  "built_at_utc": "2026-12-29T12:23:48Z",
-  "image_digest": "dgcosenza/frp@sha256:15474903bf2c7d45127764078e19898c27e575ff23f9db94ba9a5bdfad60f7d3",
-  "ghcr_digest": "ghcr.io/dgcosenza/frp@sha256:15474903bf2c7d45127764078e19898c27e575ff23f9db94ba9a5bdfad60f7d3",
+  "build_date": "2026-12-30",
+  "built_at_utc": "2026-12-30T11:47:36Z",
+  "image_digest": "dgcosenza/frp@sha256:ee82e1a5ce2f61451e157e80ca22ca9c8e56309454c6f46e26ba268dcdee24d3",
+  "ghcr_digest": "ghcr.io/dgcosenza/frp@sha256:ee82e1a5ce2f61451e157e80ca22ca9c8e56309454c6f46e26ba268dcdee24d3",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",

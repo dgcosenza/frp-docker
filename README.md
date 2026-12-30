@@ -57,17 +57,24 @@ A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container ima
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| frp (frps + frpc) | `0.72.1` |
+| frp (frps + frpc) | `0.73.0` |
 | Go Toolchain | `1.27.5` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
-| Compressed size (per arch) | `amd64: 47.0 MB, arm64: 46.0 MB` |
-| Last verified build (UTC) | `2026-12-29` |
-| Published multi-arch digest | `dgcosenza/frp@sha256:15474903bf2c7d45127764078e19898c27e575ff23f9db94ba9a5bdfad60f7d3` |
-| GHCR mirror | `ghcr.io/dgcosenza/frp@sha256:15474903bf2c7d45127764078e19898c27e575ff23f9db94ba9a5bdfad60f7d3` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/frp@sha256:15474903bf2c7d45127764078e19898c27e575ff23f9db94ba9a5bdfad60f7d3` |
+| Compressed size (per arch) | `amd64: 47.2 MB, arm64: 46.2 MB` |
+| Last verified build (UTC) | `2026-12-30` |
+| Published multi-arch digest | `dgcosenza/frp@sha256:ee82e1a5ce2f61451e157e80ca22ca9c8e56309454c6f46e26ba268dcdee24d3` |
+| GHCR mirror | `ghcr.io/dgcosenza/frp@sha256:ee82e1a5ce2f61451e157e80ca22ca9c8e56309454c6f46e26ba268dcdee24d3` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/frp@sha256:ee82e1a5ce2f61451e157e80ca22ca9c8e56309454c6f46e26ba268dcdee24d3` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
+
+**Recent upstream changes:**
+- **HTTP & short connections**: **~2x HTTP proxy QPS** (keep-alive p99 latency **-90%+**) and **+35%–50% TCP short-connection rate** via HTTP/vhost routing, TLS config caching, heart
+- **Memory & multiplexing (`yamux` v0.4.2, `golib` v0.8.5)**: **~89% lower `frpc` peak heap** (**~47%** on `frps`) under concurrent slow streams and **+10%–20% higher encrypted multi
+- **UDP & SUDP forwarding**: **20%–48% lower CPU usage** with up to **+35% higher default `v1` throughput**, and **~2x throughput with `transport.wireProtocol = "v2"`**, via pooled p
+- *Measured in loopback L2 benchmarks comparing v0.72.1 and v0.73.0; real-world gains depend on network conditions and configuration.*
+- Added `timeoutSeconds` (default `30`) to frps HTTP server plugins, along with connection pooling defaults, response body limits, and lifecycle context cancellation.
 
 Currently tracked upstream-unfixed findings (no fix released): `CVE-2025-69720`, `CVE-2026-119373`, `CVE-2026-119374`, `CVE-2026-119379`, `CVE-2026-119586`, `CVE-2026-146838`, `CVE-2026-154739`, `CVE-2026-154740`, `CVE-2026-16742`, `CVE-2026-54369` (+6 more in CI artifacts).
 <!-- versions:end -->
