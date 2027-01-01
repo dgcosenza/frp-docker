@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Web & Reverse Proxy):** Fast reverse proxy suite (frps server + frpc client) that exposes local TCP, UDP, HTTP, and HTTPS services behind NAT or CGNAT through a public relay server.
+
 A source-built, multi-arch, rootless **Debian 13 (`trixie-slim`)** container image of [frp](https://github.com/fatedier/frp) (Fast Reverse Proxy, an open-source self-hosted ngrok alternative) shipping **both `frps` (server) and `frpc` (client)** with their embedded web dashboards in a single hardened OCI image. Built from official Go source with a SHA-256-verified Go toolchain (`CGO_ENABLED=0`) and minimal Debian runtime (`ca-certificates` and `tzdata` only). Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/frp`](https://hub.docker.com/r/dgcosenza/frp)
