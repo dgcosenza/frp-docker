@@ -1,1 +1,1 @@
-Hardened multi-arch frp (frps + frpc) Fast Reverse Proxy on Debian 13 (trixie-slim, 0 CVEs).
+frp (frps + frpc) reverse proxy exposing local TCP/UDP/HTTP behind NAT. Rootless Debian 13, 0 CVEs.
